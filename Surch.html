@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        /*body{
+            justify-content:center;
+            align-items: center;
+            display: flex;
+            
+
+        }*/
+        body{background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq-OlHY29rsu1SIJF8_Nw0FJZvXO0b2qIOY-YMRllFp1m6RLGxT_GPIDk&s");
+background-size: cover;
+            margin-left: 500px;
+            margin-top: 150px;
+            
+        }
+        .ram{
+ border-style: groove;
+ width: 510px;
+ color: rgb(0, 0, 0);
+ 
+border-radius: 20px;
+box-shadow: 2px 2px 1px 3px;
+background-color: rgb(255, 255, 255,0.4);
+backdrop-filter: blur(2px);
+border-color: rgb(255, 251, 251);
+
+        }
+        button{
+            color: rgb(0, 0, 0);
+            background-color: coral;
+            border-radius:20px;
+            
+            
+        }
+        p{
+            margin-left: 130px;
+            margin-top: 200px;
+        }
+        input{
+          background-color: transparent;
+            border-radius: 10px;
+            margin-left: 50px;
+        }
+        h1{
+            margin-left: 110px;
+        }
+        h2{
+            margin-left: 100px;
+            margin-top: 50px;
+        }
+
+    
+    </style>
+    <div class="ram">
+    <h1> Search Your Name</h1><br>
+    <h2 id="n1"> </h2>
+    <input type="text" placeholder="Enter id" id="n2">
+    <button onclick="bank()">Search</button>
+
+   
+
+
+
+
+    <script>
+        
+        let students = [
+  {
+    id:1124006,
+    name:"Vishal",
+    course:"BCA",
+    DOB:"21/12/2006",
+    College: "Globle information",
+    photo:"https://cdn.pixabay.com/photo/2024/05/26/10/15/bird-8788491_1280.jpg",
+  },
+  {
+    id:2501531530158,
+    name:"Priyanshu Mishra",
+    course:"B.Tech (AIML)",
+    DOB:"19/05/2006",
+     College: "Lloyd Instute of engg.and Tech",
+     Address: "Maideeh Mariyahu Jaunpur Pin code-222161 ",
+      Email:"priyanshu19506@gmail.com",
+     photo:"https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg",
+  },
+  {
+    id:1124003,
+    name:"Vikash",
+    course:"LLB",
+    DOB:"15/8/2003", 
+    College: "GNIOT",
+    photo:"https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.jpg",
+  },
+  {
+    id:2501531530095,
+    name:"Himanshu",
+    course:"B.Tech (AIML)",
+    DOB:"04/09/2007",
+     College: "Lloyd Instute of engg.and Tech",
+     Address: "Maideeh Mariyahu Jaunpur Pin code-222161 ",
+      Email:"Himanshu040907@gmail.com",
+    photo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRgEIBV9wo_qS-Z38VjZn1Yt_OFHRMsYnMREuh5HbCJru6rwMOhpxdfBM&s",
+  }
+];
+ let bank=()=>{
+       let User=document.getElementById("n2").value;
+      let SurchStudent=students.find(s=>s.name==User)  /*let SurchStudent = students.find(function(s) {
+                                                                        return s.id === User;
+                                                                    });*/
+
+      if(SurchStudent){
+        let Show = `
+            Name: ${SurchStudent.name} <br>
+            ID: ${SurchStudent.id} <br>
+            Course: ${SurchStudent.course} <br>
+             College: ${SurchStudent.College}<br>
+              DOB: ${SurchStudent.DOB}<br>
+               Address: ${SurchStudent.Address} <br>
+                Email: ${SurchStudent.Email} <br>
+            <img src="${SurchStudent.photo}" alt="Photo" width="150" style="border-radius:5px; margin-top:10px;">
+        `;
+        document.getElementById("n1").innerHTML = Show;
+    } else {
+        document.getElementById("n1").innerHTML = "Student not found!";
+    }
+}
+
+    </script>
+</body>
+
+</html>
